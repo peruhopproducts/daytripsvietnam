@@ -1,0 +1,46 @@
+name: Daily content release
+
+# Triggers a Vercel rebuild every day at 01:00 UTC (08:00 Hanoi time).
+# This is what surfaces newly-published content as their `published`
+# date arrives — the static pages are generated at deploy time, so a
+# scheduled redeploy is what makes scheduled content appear without
+# manual intervention.
+#
+# Setup required (one-time, by repo owner):
+#   1. In Vercel: Settings → Git → Deploy Hooks. Create a hook for the
+#      production branch (main). Copy the URL.
+#   2. In GitHub: repo Settings → Secrets and variables → Actions →
+#      New repository secret named VERCEL_DEPLOY_HOOK with the URL.
+#   3. Verify the workflow runs by clicking "Run workflow" in the
+#      Actions tab — it should return HTTP 201 from Vercel and
+#      trigger a new deployment within ~1 minute.
+#
+# Manual trigger is supported via workflow_dispatch for re-running
+# after fixing a content issue without waiting for the next cron tick.
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        run: |
+          if [ -z "${{ secrets.VERCEL_DEPLOY_HOOK }}" ]; then
+            echo "::error::VERCEL_DEPLOY_HOOK secret is not configured. See workflow file header for setup instructions."
+            exit 1
+          fi
+          echo "Triggering Vercel deploy hook…"
+          response=$(curl -sS -X POST -w "\n%{http_code}" "${{ secrets.VERCEL_DEPLOY_HOOK }}")
+          status_code=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | head -n-1)
+          echo "HTTP status: $status_code"
+          echo "Response: $body"
+          if [ "$status_code" != "200" ] && [ "$status_code" != "201" ]; then
+            echo "::error::Deploy hook returned non-success status."
+            exit 1
+          fi
+          echo "✓ Vercel rebuild triggered."

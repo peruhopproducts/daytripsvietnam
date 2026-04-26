@@ -13,6 +13,7 @@ export function GET() {
     Transport: [],
     Guides: [],
     Comparisons: [],
+    Research: [],
   };
 
   for (const d of docs) {
@@ -37,6 +38,9 @@ export function GET() {
         break;
       case "compare":
         sections.Comparisons.push(line);
+        break;
+      case "research":
+        sections.Research.push(line);
         break;
     }
   }

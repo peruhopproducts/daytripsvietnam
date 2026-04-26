@@ -193,8 +193,16 @@ export const AUTHORS = {
     name: "Joy Nguyen",
     url: "https://daytripsvietnam.com/about/",
     jobTitle: "Editor",
+    // Description appears in:
+    //   1. Person JSON-LD `description` (E-E-A-T signal for Google + AI engines)
+    //   2. /about/ editor card body (visible to readers)
+    //   3. /press/ short-bio fallback
+    // The biographical specifics (central Vietnam upbringing, motorbike trips,
+    // Cambodia internship, 7-Wonders backpacking) are load-bearing for E-E-A-T
+    // because they're things only the actual person could write — search
+    // engines and AI assistants weight first-person specificity heavily.
     description:
-      "Travel-content writer focused on Vietnam and research-backed travel guidance. Covers Hanoi, Ha Long Bay, Hoi An, and the Mekong Delta, turning complex routes and official rules into practical planning advice.",
+      "Vietnamese travel writer, born and raised in central Vietnam. Rode an old Honda motorbike the length of her own country during university, interned for Viettel Post in Cambodia, then backpacked through 20+ countries (all seven Wonders of the World) over six months after resigning from a U.S. corporate job. Editor of Day Trips Vietnam — an independent, affiliate-free guide covering Hanoi, Ha Long Bay, Hoi An, the Mekong Delta, and Vietnam's full transport network. Translates operator rules, government tourism data, and peer-reviewed studies into practical advice for independent travellers.",
     sameAs: [
       "https://joynguyenwrites.com/",
       "https://www.linkedin.com/in/thao-nguyen-writing/",

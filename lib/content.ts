@@ -81,6 +81,25 @@ export const compareSchema = z.object({
   b: z.string(),
 });
 
+// A Research article is a Guide plus metadata about the study it summarizes.
+// The source fields are *required* — a research page without a citable
+// primary source would violate CLAUDE.md's "don't invent facts" rule. The
+// frontmatter block is also what powers the schema.org `citation` property
+// on the emitted Article node, so AI answer engines can trace our figures
+// back to the original publisher. `topics` is a free-form array so adding
+// categories (e.g. "overtourism", "food-tourism") doesn't require a
+// schema migration.
+export const researchSchema = z.object({
+  type: z.literal("research"),
+  ...baseFields,
+  sourceTitle: z.string().min(3),
+  sourceOrg: z.string().min(2),
+  sourceUrl: z.string().url(),
+  sourcePublished: z.string(),
+  sourceType: z.enum(["government", "peer-reviewed", "industry", "ngo"]),
+  topics: z.array(z.string()).default([]),
+});
+
 export const transportSchema = z.object({
   type: z.literal("transport"),
   ...baseFields,
@@ -109,6 +128,7 @@ export const contentSchema = z.discriminatedUnion("type", [
   guideSchema,
   compareSchema,
   transportSchema,
+  researchSchema,
 ]);
 
 export type Frontmatter = z.infer<typeof contentSchema>;
@@ -119,6 +139,7 @@ export type ItineraryDoc = z.infer<typeof itinerarySchema>;
 export type GuideDoc = z.infer<typeof guideSchema>;
 export type CompareDoc = z.infer<typeof compareSchema>;
 export type TransportDoc = z.infer<typeof transportSchema>;
+export type ResearchDoc = z.infer<typeof researchSchema>;
 
 export interface ContentDoc<T extends Frontmatter = Frontmatter> {
   frontmatter: T;
@@ -151,12 +172,42 @@ const parseFile = (filepath: string): ContentDoc => {
 
 let _cache: ContentDoc[] | null = null;
 
-export const getAllContent = (): ContentDoc[] => {
+const readAll = (): ContentDoc[] => {
   if (_cache) return _cache;
   const files = readDir(CONTENT_DIR);
   _cache = files.map(parseFile);
   return _cache;
 };
+
+/**
+ * True if a piece of content's `published` date is on or before today.
+ *
+ * Comparison is done as ISO date strings (YYYY-MM-DD) rather than full
+ * Date objects so the rollover happens cleanly at midnight server time
+ * — Vercel builds run in UTC, which keeps behaviour predictable across
+ * timezones. A daily rebuild (see .github/workflows/daily-rebuild.yml)
+ * is what actually surfaces new content as their publish dates arrive.
+ */
+export const isPublished = (fm: Frontmatter): boolean => {
+  const today = new Date().toISOString().slice(0, 10);
+  return fm.published <= today;
+};
+
+/**
+ * Default content getter — returns only content that's *currently* published.
+ * Future-dated MDX is excluded everywhere this is used (sitemap, RSS, hub
+ * pages, generateStaticParams), so the rest of the codebase doesn't need
+ * to think about scheduled releases.
+ */
+export const getAllContent = (): ContentDoc[] =>
+  readAll().filter((d) => isPublished(d.frontmatter));
+
+/**
+ * Escape hatch — returns *all* content including future-dated. Reserved
+ * for admin scripts, indexing tooling, or anything that needs the full
+ * picture regardless of the publish date.
+ */
+export const getAllContentIncludingScheduled = (): ContentDoc[] => readAll();
 
 export const getByType = <T extends Frontmatter["type"]>(
   type: T,
@@ -194,6 +245,9 @@ export const getCompare = (pair: string): ContentDoc<CompareDoc> | undefined =>
 export const getTransport = (slug: string): ContentDoc<TransportDoc> | undefined =>
   getByType("transport").find((d) => d.frontmatter.slug === slug);
 
+export const getResearch = (slug: string): ContentDoc<ResearchDoc> | undefined =>
+  getByType("research").find((d) => d.frontmatter.slug === slug);
+
 export const getTransportByCategory = (
   category: TransportDoc["category"],
 ): Array<ContentDoc<TransportDoc>> =>
@@ -215,5 +269,7 @@ export const urlFor = (fm: Frontmatter): string => {
       return `/compare/${fm.slug}/`;
     case "transport":
       return `/transport/${fm.slug}/`;
+    case "research":
+      return `/research/${fm.slug}/`;
   }
 };
