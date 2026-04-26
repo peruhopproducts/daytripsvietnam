@@ -172,12 +172,42 @@ const parseFile = (filepath: string): ContentDoc => {
 
 let _cache: ContentDoc[] | null = null;
 
-export const getAllContent = (): ContentDoc[] => {
+const readAll = (): ContentDoc[] => {
   if (_cache) return _cache;
   const files = readDir(CONTENT_DIR);
   _cache = files.map(parseFile);
   return _cache;
 };
+
+/**
+ * True if a piece of content's `published` date is on or before today.
+ *
+ * Comparison is done as ISO date strings (YYYY-MM-DD) rather than full
+ * Date objects so the rollover happens cleanly at midnight server time
+ * — Vercel builds run in UTC, which keeps behaviour predictable across
+ * timezones. A daily rebuild (see .github/workflows/daily-rebuild.yml)
+ * is what actually surfaces new content as their publish dates arrive.
+ */
+export const isPublished = (fm: Frontmatter): boolean => {
+  const today = new Date().toISOString().slice(0, 10);
+  return fm.published <= today;
+};
+
+/**
+ * Default content getter — returns only content that's *currently* published.
+ * Future-dated MDX is excluded everywhere this is used (sitemap, RSS, hub
+ * pages, generateStaticParams), so the rest of the codebase doesn't need
+ * to think about scheduled releases.
+ */
+export const getAllContent = (): ContentDoc[] =>
+  readAll().filter((d) => isPublished(d.frontmatter));
+
+/**
+ * Escape hatch — returns *all* content including future-dated. Reserved
+ * for admin scripts, indexing tooling, or anything that needs the full
+ * picture regardless of the publish date.
+ */
+export const getAllContentIncludingScheduled = (): ContentDoc[] => readAll();
 
 export const getByType = <T extends Frontmatter["type"]>(
   type: T,
