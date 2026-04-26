@@ -26,34 +26,49 @@ const crumbs = [
 
 const TALKING_POINTS = [
   {
-    title: "Independent, operator-free",
-    body: "No affiliate booking links, no sponsored tours, no paid placements. Rankings and recommendations are editorial only.",
+    title: "Vietnamese editor, not a passport-stamp tourist",
+    body: "Joy was born and raised in central Vietnam, rode motorbikes the length of her own country during university, and interned in Cambodia. Most Vietnam content online is written by visitors; this isn't.",
   },
   {
-    title: "Ground-truth research",
-    body: "Prices, travel times, and rules are verified against operators and official sources, and revisited within 12 months.",
+    title: "Independent, operator-free, no affiliate links",
+    body: "No paid placements, no comped tours, no booking-site commissions. The site is structurally outside the affiliate economy that funds most Vietnam content online.",
   },
   {
-    title: "Covers the whole country",
-    body: "Sixteen city guides, 30+ day trips, full transport hub (flights, trains, sleeper buses, routes), and 14-day itineraries.",
+    title: "Ground-truth + cited research",
+    body: "Prices, travel times, and rules verified against operators and official sources, revisited within 12 months. 20+ research summaries cite primary peer-reviewed studies and government data.",
   },
 ];
 
 const QUOTABLE = [
   {
-    topic: "Independent travel to Vietnam",
+    topic: "Why Vietnamese-written guides are different",
     quote:
-      "Vietnam's transport network is cheaper, faster, and more complete than most first-time visitors expect. The hard part isn't getting around — it's deciding how much country to bite off in one trip.",
+      "Most travel content about Vietnam is written by visitors who've been here for two weeks. The internal maps a person carries from growing up in a country are entirely different — what's actually scenic versus what's photogenic, which weather warnings to take seriously, which 'authentic' restaurant the locals also actually eat at.",
   },
   {
-    topic: "Sleeper buses vs trains",
+    topic: "Independent travel after a corporate exit",
     quote:
-      "The Reunification Express is slower and more expensive than a sleeper bus, but it's the one overnight journey first-time visitors almost always prefer. Comfort compounds over a two-week itinerary.",
+      "I quit a U.S. corporate job right after a promotion and bought a one-way ticket to Lima. Six months and twenty countries later I had every Wonder of the World ticked off and a clearer sense of what I wanted to do with the next decade. Most travel writers won't tell you the trip was hard. It was. It was also the right call.",
+  },
+  {
+    topic: "Sleeper buses vs trains in Vietnam",
+    quote:
+      "The Reunification Express is slower and more expensive than a sleeper bus, but it's the one overnight journey first-time visitors almost always prefer. Comfort compounds over a two-week itinerary — you arrive somewhere new functional, not wrecked.",
   },
   {
     topic: "Over-touristed vs under-visited",
     quote:
-      "Hoi An and Ha Long Bay earn their reputation, but Ninh Binh, Ha Giang, and Phong Nha deliver the same landscapes without the tour-bus queue — often for half the cost.",
+      "Hoi An and Ha Long Bay earn their reputation, but Ninh Binh, Ha Giang, and Phong Nha deliver similar landscapes without the tour-bus queue — often for half the cost. The Ha Giang Loop in particular is now what Sapa was fifteen years ago: spectacular, comparatively quiet, and roughly four years away from being too popular.",
+  },
+  {
+    topic: "Pay-it-forward as an editorial model",
+    quote:
+      "Travel guides without affiliate links are rare for a reason — the model doesn't pay. Mine is paid in goodwill. People helped me when I was lost in Cusco, in Petra, in Hoi An. The site is the same kindness, scaled.",
+  },
+  {
+    topic: "Vietnam's 21M-arrival 2025 record",
+    quote:
+      "Vietnam crossed 20 million international visitors for the first time in its history in 2025 — driven by Chinese demand recovery, the 45-day visa exemption for European visitors, and the 90-day e-visa now open to every passport. The infrastructure has expanded to absorb most of it. The pressure is concentrated, not nationwide.",
   },
 ];
 
@@ -152,16 +167,61 @@ export default function PressPage() {
         <section className="mt-10">
           <h2 className="font-serif text-2xl font-bold">Editor bio (short)</h2>
           <p className="mt-3 text-slate-700">
-            <strong>{editor.name}</strong> is a travel writer focused on Vietnam
-            and research-backed travel planning. She edits Day Trips Vietnam
-            and covers destinations across the country — from Hanoi and Ha
-            Long Bay to the Mekong Delta — translating complex routes, official
-            rules, and destination nuance into practical advice for independent
-            travellers. Her work has been published at{" "}
+            <strong>{editor.name}</strong> is a Vietnamese travel writer born
+            and raised in the country&rsquo;s central provinces. During
+            university in Vietnam she rode an old Honda motorbike from the
+            Mekong Delta to Ha Giang; during her final year she interned for
+            Viettel Post in Cambodia. After her family moved to the U.S., she
+            spent two years in a corporate role, resigned post-promotion, and
+            backpacked to all seven Wonders of the World over six months
+            (twenty-plus countries, starting with a Peru Hop trip the length
+            of Peru). She edits Day Trips Vietnam — an affiliate-free,
+            sponsor-free Vietnam travel guide — translating insider
+            knowledge, operator rules, and peer-reviewed tourism research
+            into practical advice for independent travellers. Her work also
+            appears at{" "}
             <a className="text-brand-700" href={editor.sameAs[0]}>
               joynguyenwrites.com
             </a>
             .
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="font-serif text-2xl font-bold">Editor bio (long)</h2>
+          <p className="mt-3 text-slate-700">
+            Joy Nguyen grew up in central Vietnam, the stretch of country
+            between Hue and Hoi An, in a family that treated short domestic
+            trips to Ho Chi Minh City, Da Lat, and Nha Trang as serious
+            business. At university in Vietnam she rode an old Honda the
+            length of her own country &mdash; from the Mekong Delta&rsquo;s
+            floating markets to the Ha Giang Loop&rsquo;s mountain passes
+            &mdash; and saved scholarship money for trips to Thailand and
+            Indonesia. In her final year she interned for Viettel Post in
+            Phnom Penh, weekending through Cambodia from Angkor Wat to the
+            Koh Rong islands.
+          </p>
+          <p className="mt-3 text-slate-700">
+            After graduating, her family moved to the United States. The
+            first years were hard, but they paid for themselves in fluent
+            English, a serious writing practice (online certificates,
+            competitions, a portfolio), and the chance to walk through New
+            York, Atlanta, and the Grand Canyon. Two years into a U.S.
+            corporate role, with a fresh promotion in hand, she resigned
+            and bought a one-way ticket to Lima with the goal of visiting
+            all seven Wonders of the World. She backpacked for six months
+            through twenty-plus countries &mdash; Peru, Brazil, Bolivia,
+            Italy, Jordan, India, China &mdash; sharpening the
+            backpacker&rsquo;s skills (street bargaining, finding the
+            actually-good budget restaurant, avoiding the tourist scam she
+            later writes about) along the way.
+          </p>
+          <p className="mt-3 text-slate-700">
+            She started Day Trips Vietnam to do for other travellers what
+            strangers had done for her on those trips: tell the truth about
+            a place before someone spends money getting there. The site
+            takes no operator money, no affiliate commissions, no paid
+            placements. The editorial model is &ldquo;pay it forward.&rdquo;
           </p>
         </section>
 

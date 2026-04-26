@@ -1,6 +1,7 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import remarkGfm from "remark-gfm";
+import { FromTheAuthor } from "./FromTheAuthor";
 
 const components = {
   a: ({ href = "", ...rest }: React.ComponentProps<"a">) => {
@@ -8,6 +9,9 @@ const components = {
     if (internal) return <Link href={href} {...rest} />;
     return <a href={href} rel="noopener" target="_blank" {...rest} />;
   },
+  // Globally available in any MDX file — first-hand experience callout.
+  // See components/content/FromTheAuthor.tsx for usage docs.
+  FromTheAuthor,
 };
 
 export function MdxBody({ source }: { source: string }) {
