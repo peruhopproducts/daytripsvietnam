@@ -1,6 +1,6 @@
 name: Daily content release
 
-# Triggers a Vercel rebuild every day at 01:00 UTC (08:00 Hanoi time).
+# Triggers a Vercel rebuild every day at 01:07 UTC (08:07 Hanoi time).
 # This is what surfaces newly-published content as their `published`
 # date arrives — the static pages are generated at deploy time, so a
 # scheduled redeploy is what makes scheduled content appear without
@@ -20,26 +20,51 @@ name: Daily content release
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    # Minute 7 (not 0) to dodge the GitHub Actions cron rush hour on
+    # the hour boundary, which can delay scheduled jobs by 5–30 min.
+    - cron: '7 1 * * *'
   workflow_dispatch:
+
+# Default to no permissions — this job only needs to call an external
+# webhook and never touches repo contents.
+permissions: {}
+
+# Serialize runs so a manual dispatch during a scheduled run can't
+# fire two simultaneous Vercel deployments. cancel-in-progress is
+# false because an in-flight rebuild is still useful — let it finish.
+concurrency:
+  group: daily-rebuild
+  cancel-in-progress: false
 
 jobs:
   trigger-rebuild:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Trigger Vercel deploy hook
+        env:
+          # Pass the secret via env so it's never interpolated into
+          # the shell command at template-expansion time. Avoids any
+          # injection risk if the URL ever contained shell-special
+          # characters, and keeps the URL out of the run log.
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          if [ -z "${{ secrets.VERCEL_DEPLOY_HOOK }}" ]; then
+          set -euo pipefail
+          if [ -z "${VERCEL_DEPLOY_HOOK}" ]; then
             echo "::error::VERCEL_DEPLOY_HOOK secret is not configured. See workflow file header for setup instructions."
             exit 1
           fi
           echo "Triggering Vercel deploy hook…"
-          response=$(curl -sS -X POST -w "\n%{http_code}" "${{ secrets.VERCEL_DEPLOY_HOOK }}")
-          status_code=$(echo "$response" | tail -n1)
-          body=$(echo "$response" | head -n-1)
-          echo "HTTP status: $status_code"
-          echo "Response: $body"
-          if [ "$status_code" != "200" ] && [ "$status_code" != "201" ]; then
+          response=$(curl -sS -X POST \
+            --connect-timeout 10 \
+            --max-time 30 \
+            -w "\n%{http_code}" \
+            "${VERCEL_DEPLOY_HOOK}")
+          status_code=$(echo "${response}" | tail -n1)
+          body=$(echo "${response}" | head -n -1)
+          echo "HTTP status: ${status_code}"
+          echo "Response: ${body}"
+          if [ "${status_code}" != "200" ] && [ "${status_code}" != "201" ]; then
             echo "::error::Deploy hook returned non-success status."
             exit 1
           fi
