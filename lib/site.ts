@@ -1,12 +1,15 @@
 // Canonical social profiles for the Day Trips Vietnam brand. Listed in
 // schema.org `sameAs` on the Organization node so journalists and Google can
-// verify we're the same entity across platforms. Update when a handle is
-// actually claimed — an unpopulated link here is worse than no link.
+// verify we're the same entity across platforms.
+//
+// Only handles that resolve to a real, claimed profile go here. A 404 in
+// `sameAs` hurts Organization-entity verification and gets the URL silently
+// dropped from Google's knowledge graph. Re-add LinkedIn / YouTube here once
+// the handles are claimed and have at least one post — tracked in
+// docs/owner-checklist.md.
 const SOCIAL = [
   "https://www.facebook.com/daytripsvietnam",
   "https://www.instagram.com/daytripsvietnam",
-  "https://www.linkedin.com/company/daytripsvietnam",
-  "https://www.youtube.com/@daytripsvietnam",
 ] as const;
 
 export const SITE = {
