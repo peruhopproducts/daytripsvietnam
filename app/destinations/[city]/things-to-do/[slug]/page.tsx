@@ -67,6 +67,8 @@ export default async function ThingPage({ params }: { params: Promise<Params> })
           summary={doc.frontmatter.summary}
           image={doc.frontmatter.heroImage}
           imageAlt={doc.frontmatter.heroAlt}
+          credit={doc.frontmatter.heroCredit}
+          creditUrl={doc.frontmatter.heroCreditUrl}
         />
       </Container>
       <Container size="prose" className="py-8">
