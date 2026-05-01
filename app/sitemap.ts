@@ -10,6 +10,7 @@ const STATIC_PATHS = [
   "/guides/",
   "/research/",
   "/compare/",
+  "/food/",
   "/about/",
   "/press/",
   "/contact/",
