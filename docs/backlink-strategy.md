@@ -270,3 +270,9 @@ Reuse, don't reinvent:
 - Affiliate / booking infrastructure — explicitly forbidden by CLAUDE.md until Phase 2 of the site roadmap.
 - Video / YouTube content production — high ROI for travel but outside the 3–5 hr/week text budget.
 - Non-English outreach (Vietnamese travel blogs) — deferred until the English tier is mature.
+
+---
+
+## Network Citation Program (private, repo-internal)
+
+A separate, parallel link-acquisition channel runs through editorially-justified citations from a sister network of travel publications under common ownership. The execution detail, source-site list, article roadmap, and safety guardrails live in `docs/network-cross-link-tracker.md` (private — repo-internal only). Brand separation between daytripsvietnam.com and the network is intentional and a Google-safety requirement; do not reference the network in any outreach pitch, `/about/` copy, `/press/` copy, social bio, or guest-post byline. The earned-link tactics in this document remain the public-facing strategy and continue at their stated cadence.
